@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التوثيق — Amer's Factory — Eng Amer Karim</title>
+<meta name="description" content="توثيق مصنع Amer's Factory: كل معادلة وكل رمز ووحدته، الكتل المولية و ΔH، مثال محلول بالأرقام لكل وحدة، وحسابات العمال والورديات. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f7f3ea">
+<link rel="canonical" href="https://amers-factory.vercel.app/docs.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": ["Amer Karim Ahmed Hamdy", "بشمهندس عامر كريم", "Amer Karim", "Eng. Amer Karim", "عامر كريم", "AK125"],
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "jobTitle": "Student Engineer"
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Eng Amer Karim</a>
+  <span class="code">Amer's Factory — توثيق</span>
+  <nav><a href="./">&larr; المصنع</a><button class="soundbtn" id="snd" title="الصوت" aria-label="الصوت">&#128266;</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="kicker">توثيق هندسي</span>
+  <h1>توثيق Amer&#39;s Factory — مصنع الحديد والصلب</h1>
+  <p>كل رقم في المصنع مكتوب هنا بمعادلته ورمز كل متغير ووحدته، ومعه مثال محلول بالأرقام. الصفحة دي هي مرجع الحساب الكيميائي والهندسي اللي المصنع بيشتغل بيه — من إعداد Eng Amer Karim.</p>
+</section>
+
+<section class="block">
+  <h2>١. الفكرة في سطرين</h2>
+  <div class="card">
+    <p style="margin-top:0">المصنع محاكاة تشغيلية لوحدة إنتاج حديد وصلب: خام بيدخل المخزن، بيتشحن في الفرن العالي بالكوك والحجر الجيري، والهواء الساخن بيتنفخ من الفوهات. الكوك بيحترق وبيعمل CO، والـ CO بيختزل أكسيد الحديد لحديد سائل، والحجر الجيري بيتحلل وبيتحد مع السيليكا في الخبث. جنب الفرن العالي فيه فرن مدركس للاختزال المباشر بالغاز، وفرن بوتقة للشحنات الصغيرة، وورشة صلب، ومعمل كشف — وفوق كل ده طبقة تشغيل: عمال بورديات، تكلفة، وكشف بيتسجل مع كل وردية.</p>
+    <div class="note">كل الحسابات في ملف <span class="mono">model.js</span> منفصلة عن الواجهة، ونفس الملف بيشتغل في Node للاختبار — يعني الأرقام اللي على الشاشة هي نفس الأرقام اللي اتاختبرت.</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٢. وحدات المصنع</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>الوحدة</th><th>إيه اللي بتعمله</th><th>المدخلات</th><th>الناتج المحسوب</th></tr></thead>
+    <tbody>
+      <tr><td>الفرن العالي</td><td>اختزال أكسيد الحديد بالكوك عند حرارة عالية</td><td>نوع الخام، الكتلة، النقاوة، الكوك وكربونه، الحجر الجيري، النفخ</td><td>حديد، خبث، CO₂، هواء، طاقة</td></tr>
+      <tr><td>فرن مدركس</td><td>اختزال مباشر بالغاز الطبيعي (DRI)</td><td>الخام، النقاوة، الغاز، كفاءة الاستخدام، نوع الإصلاح، كربون DRI</td><td>DRI، تمعدن، غاز/طن، حرارة إصلاح</td></tr>
+      <tr><td>الفرن العادي</td><td>فرن بوتقة لصهر شحنات صغيرة</td><td>وزن الشحنة، الكوك، الكفاءة، معدل الحرق، حرارة الصب</td><td>مصهور، حرارة، زمن، كوك/طن</td></tr>
+      <tr><td>ورشة الصلب</td><td>إزالة الكربون بالأكسجين</td><td>وزن الحديد، كربون الداخل، الكربون الهدف</td><td>صلب، O₂، CO₂، طاقة</td></tr>
+      <tr><td>معمل الكشف</td><td>كشف أيونات الحديد بالكواشف</td><td>العينة والكاشف</td><td>المشاهدة واللون والمعادلة</td></tr>
+      <tr><td>العمال والوردية</td><td>تشغيل حقيقي: طواقم، حضور، ساعات، تكلفة</td><td>الحضور، الوردية، الساعات</td><td>معامل تشغيل، إنتاج، تكلفة، حوادث</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>٣. الرموز والوحدات</h2>
+  <div class="card">
+    <div class="tablewrap"><table>
+      <thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة / المدى</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">m</span></td><td>كتلة الخام الداخلة</td><td>كجم (١٠٠ – ٥٠٠٠)</td></tr>
+        <tr><td><span class="mono">p</span></td><td>نقاوة الخام (نسبة الأكسيد)</td><td>٪ (٦٠ – ١٠٠)</td></tr>
+        <tr><td><span class="mono">M</span></td><td>الكتلة المولية للخام</td><td>جم/مول = كجم/كمول</td></tr>
+        <tr><td><span class="mono">n</span></td><td>عدد الكيلومولات</td><td>كمول</td></tr>
+        <tr><td><span class="mono">C</span></td><td>كوك الفرن العالي</td><td>كجم (٠ – ١٢٠٠)</td></tr>
+        <tr><td><span class="mono">cc</span></td><td>نسبة الكربون في الكوك</td><td>٪ (٧٠ – ٩٨)</td></tr>
+        <tr><td><span class="mono">CaCO₃</span></td><td>الحجر الجيري</td><td>كجم (٠ – ٦٠٠)</td></tr>
+        <tr><td><span class="mono">Blast</span></td><td>النفخ (هواء ساخن)</td><td>٪ (٠ – ١٥٠)</td></tr>
+        <tr><td><span class="mono">CH₄</span></td><td>الغاز الطبيعي لمدركس</td><td>Nm³ (٠ – ٢٠٠٠)</td></tr>
+        <tr><td><span class="mono">met</span></td><td>نسبة التمعدن (Fe فلزي ÷ Fe كلي)</td><td>٪</td></tr>
+        <tr><td><span class="mono">T</span></td><td>الحرارة</td><td>°م</td></tr>
+        <tr><td><span class="mono">Q</span></td><td>الطاقة / الحرارة</td><td>MJ (كيلوجول × ١٠٠٠)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٤. الكتل المولية و ΔH المستخدمة</h2>
+  <div class="card">
+    <div class="tablewrap"><table>
+      <thead><tr><th>المركب</th><th>M (جم/مول)</th><th>نسبة الحديد النظرية</th><th>المركب</th><th>M (جم/مول)</th></tr></thead>
+      <tbody>
+        <tr><td>Fe₂O₃ هيماتيت</td><td class="num">159.70</td><td class="num">69.94%</td><td>CaCO₃</td><td class="num">100.09</td></tr>
+        <tr><td>Fe₃O₄ مجنتيت</td><td class="num">231.55</td><td class="num">72.36%</td><td>CaO</td><td class="num">56.08</td></tr>
+        <tr><td>FeCO₃ سيدريت</td><td class="num">115.86</td><td class="num">48.21%</td><td>CaSiO₃ خبث</td><td class="num">116.17</td></tr>
+        <tr><td>FeS₂ بيريت</td><td class="num">119.98</td><td class="num">46.55%</td><td>SiO₂</td><td class="num">60.09</td></tr>
+        <tr><td>CO</td><td class="num">28.01</td><td>—</td><td>CO₂</td><td class="num">44.01</td></tr>
+        <tr><td>CH₄</td><td class="num">16.04</td><td>—</td><td>H₂</td><td class="num">2.02</td></tr>
+        <tr><td>H₂O</td><td class="num">18.02</td><td>—</td><td>O₂</td><td class="num">32.00</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>التفاعل</th><th>ΔH° (kJ/mol)</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">C + O₂ → CO₂</td><td class="num">−393.5</td><td>احتراق كامل</td></tr>
+        <tr><td class="mono">C + ½O₂ → CO</td><td class="num">−110.5</td><td>احتراق الفوهات</td></tr>
+        <tr><td class="mono">CO₂ + C → 2CO</td><td class="num">+172.5</td><td>ماص للحرارة (Boudouard)</td></tr>
+        <tr><td class="mono">Fe₂O₃ + 3CO → 2Fe + 3CO₂</td><td class="num">−24.8</td><td>الاختزال الرئيسي</td></tr>
+        <tr><td class="mono">Fe₃O₄ + 4CO → 3Fe + 4CO₂</td><td class="num">−13.6</td><td>اختزال المجنتيت</td></tr>
+        <tr><td class="mono">Fe₂O₃ + 3H₂ → 2Fe + 3H₂O</td><td class="num">+98.8</td><td>اختزال بالهيدروجين</td></tr>
+        <tr><td class="mono">CaCO₃ → CaO + CO₂</td><td class="num">+178.3</td><td>تحلل الجير</td></tr>
+        <tr><td class="mono">CaO + SiO₂ → CaSiO₃</td><td class="num">−84.0</td><td>تكوين الخبث</td></tr>
+        <tr><td class="mono">CH₄ + CO₂ → 2CO + 2H₂</td><td class="num">+247.3</td><td>إصلاح جاف</td></tr>
+        <tr><td class="mono">CH₄ + H₂O → CO + 3H₂</td><td class="num">+206.1</td><td>إصلاح بخاري</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted small">الكتل الذرية: Fe 55.85 · O 16.00 · C 12.01 · Ca 40.08 · Si 28.09 · S 32.06 · H 1.008 · N 14.01 (IUPAC). قيم ΔH° من جداول الديناميكا الحرارية القياسية (NIST/CRC).</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٥. الفرن العالي — المعادلات بالترتيب</h2>
+  <div class="eqcard">
+    <div class="eqrow"><span class="eqno">R1</span><span class="eq" dir="ltr">C<sub>(s)</sub> + O₂<sub>(g)</sub> → CO₂<sub>(g)</sub></span><span class="dh">ΔH° = −393.5 kJ/mol</span></div>
+    <div class="eqnote">احتراق الكوك عند الفوهات — مصدر الحرارة الأساسي.</div>
+    <div class="eqrow"><span class="eqno">R2</span><span class="eq" dir="ltr">CO₂<sub>(g)</sub> + C<sub>(s)</sub> → 2CO<sub>(g)</sub></span><span class="dh">ΔH° = +172.5 kJ/mol</span></div>
+    <div class="eqnote">في العمود: CO₂ بيتفاعل مع الكوك السخن ويكوّن العامل المختزل CO.</div>
+    <div class="eqrow"><span class="eqno">R3</span><span class="eq" dir="ltr">Fe₂O₃<sub>(s)</sub> + 3CO<sub>(g)</sub> → 2Fe<sub>(l)</sub> + 3CO₂<sub>(g)</sub></span><span class="dh">ΔH° = −24.8 kJ/mol</span></div>
+    <div class="eqnote">الاختزال الرئيسي. للمجنتيت: Fe₃O₄ + 4CO → 3Fe + 4CO₂ (ΔH° = −13.6).</div>
+    <div class="eqrow"><span class="eqno">R4</span><span class="eq" dir="ltr">CaCO₃<sub>(s)</sub> → CaO<sub>(s)</sub> + CO₂<sub>(g)</sub></span><span class="dh">ΔH° = +178.3 kJ/mol</span></div>
+    <div class="eqnote">تحلل الحجر الجيري عند حرارة عالية.</div>
+    <div class="eqrow"><span class="eqno">R5</span><span class="eq" dir="ltr">CaO<sub>(s)</sub> + SiO₂<sub>(s)</sub> → CaSiO₃<sub>(l)</sub></span><span class="dh">ΔH° = −84.0 kJ/mol</span></div>
+    <div class="eqnote">تكوين الخبث — بيطفو فوق الحديد السائل وبيتصرف من فتحة الخبث.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">الحساب خطوة بخطوة — مثال محلول: ١٠٠٠ كجم هيماتيت ٩٥٪، كوك ٤٥٠ كجم (٨٧٪ كربون)، جير ٨٥ كجم، نفخ ١٠٠٪</h3>
+    <div class="tablewrap"><table class="calc">
+      <thead><tr><th>#</th><th>الخطوة</th><th>الحساب</th><th>الناتج</th></tr></thead>
+      <tbody>
+        <tr><td class="cno">1</td><td>كتلة الأكسيد</td><td class="cexpr">m_oxide = 1000 × 95/100</td><td class="cval"><b>950.00</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">2</td><td>عدد الكيلومولات</td><td class="cexpr">n = 950 / 159.70</td><td class="cval"><b>5.949</b> <small>كمول</small></td></tr>
+        <tr><td class="cno">3</td><td>الحديد النظري</td><td class="cexpr">m_Fe = 5.949 × 2 × 55.85</td><td class="cval"><b>664.46</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">4</td><td>الكربون النظري</td><td class="cexpr">m_C = 3 × 5.949 × 12.01</td><td class="cval"><b>214.33</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">5</td><td>الكربون المتاح من الكوك</td><td class="cexpr">m_C = 450 × 87/100</td><td class="cval"><b>391.50</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">6</td><td>نسبة الكربون للكربون النظري</td><td class="cexpr">391.50 / 214.33</td><td class="cval"><b>182.7%</b></td></tr>
+        <tr><td class="cno">7</td><td>نسبة الاختزال</td><td class="cexpr">r = min(1 , blast/100) = min(1 , 1.00)</td><td class="cval"><b>100.0%</b></td></tr>
+        <tr><td class="cno">8</td><td>الحديد المستخرج</td><td class="cexpr">664.46 × 1.00</td><td class="cval"><b>664.46</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">9</td><td>الكربون المحترق</td><td class="cexpr">391.50/12.01 − 0.043×664.46/55.85 = 32.60 − 0.51</td><td class="cval"><b>32.09</b> <small>كمول</small></td></tr>
+        <tr><td class="cno">10</td><td>CO₂ من الكوك</td><td class="cexpr">32.09 × 44.01</td><td class="cval"><b>1412.12</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">11</td><td>CO₂ من الجير</td><td class="cexpr">(85/100.09) × 44.01</td><td class="cval"><b>37.37</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">12</td><td>إجمالي CO₂</td><td class="cexpr">1412.12 + 37.37</td><td class="cval"><b>1449.49</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">13</td><td>CO₂ لكل طن حديد</td><td class="cexpr">1449.49 / (664.46/1000)</td><td class="cval"><b>2181</b> <small>كجم/طن</small></td></tr>
+        <tr><td class="cno">14</td><td>السيليكا</td><td class="cexpr">1000 × (1 − 0.95)</td><td class="cval"><b>50.00</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">15</td><td>الحجر الجيري المطلوب</td><td class="cexpr">(50/60.09) × 100.09</td><td class="cval"><b>83.28</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">16</td><td>الخبث</td><td class="cexpr">min(0.832 , 0.849) × 116.17</td><td class="cval"><b>96.66</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">17</td><td>هواء الاحتراق</td><td class="cexpr">32.09 × 0.5 × 22.414 / 0.21</td><td class="cval"><b>1712</b> <small>م³</small></td></tr>
+        <tr><td class="cno">18</td><td>الطاقة الصافية</td><td class="cexpr">3545.5 + 147.5 + 69.9 − 151.4</td><td class="cval"><b>3611.5</b> <small>MJ</small></td></tr>
+        <tr><td class="cno">19</td><td>الطاقة لكل كجم حديد</td><td class="cexpr">3611.5 / 664.46</td><td class="cval"><b>5.44</b> <small>MJ/كجم</small></td></tr>
+      </tbody>
+    </table></div>
+    <div class="okbox">الحجر الجيري ٨٥ كجم مقابل ٨٣.٣ كجم مطلوب = ١٠٢٪ — يعني الشحنة الافتراضية خبثها متعادل. نزّل الجير لـ ٦٠ كجم هيظهر تحذير «سيليكا حرة — خبث حمضي».</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">قواعد الموديل في الفرن العالي (مكتوبة صريح)</h3>
+    <div class="formula">r = min( r_كربون , r_نفخ )
+r_كربون = min(1 , كربون الكوك ÷ الكربون النظري)      ← مفيش اختزال من غير عامل مختزل
+r_نفخ    = min(1 , النفخ/100)   ولو النفخ أقل من 60%: r_نفخ = (النفخ/60) × 0.75
+كربون محترق = (كربون الكوك − 0.043 × الحديد/55.85) × min(1 , النفخ/100)
+الخبث = min(كمول SiO₂ , كمول CaO) × 116.17        ← الخبث محدود باللي متاح من الاتنين
+السيليكا الحرة = (كمول SiO₂ − كمول الخبث) × 60.09
+</div>
+    <p class="muted small">الكربون الذايب في حديد الزهر ٤.٣٪ من كتلة الحديد (قيمة نموذجية)، وبالتالي مش بيتحسب في CO₂. الهواء محسوب على أساس تفاعل الفوهات C + ½O₂ → CO، والهواء ٢١٪ أكسجين بالحجم.</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٦. فرن مدركس — الاختزال المباشر</h2>
+  <div class="eqcard">
+    <div class="eqrow"><span class="eqno">R1</span><span class="eq" dir="ltr">CH₄<sub>(g)</sub> + CO₂<sub>(g)</sub> → 2CO<sub>(g)</sub> + 2H₂<sub>(g)</sub></span><span class="dh">ΔH° = +247.3 kJ/mol</span></div>
+    <div class="eqnote">إصلاح جاف — الغاز المختزل نصه CO ونصه H₂ (٤ مول غاز لكل مول CH₄).</div>
+    <div class="eqrow"><span class="eqno">R2</span><span class="eq" dir="ltr">CH₄<sub>(g)</sub> + H₂O<sub>(g)</sub> → CO<sub>(g)</sub> + 3H₂<sub>(g)</sub></span><span class="dh">ΔH° = +206.1 kJ/mol</span></div>
+    <div class="eqnote">إصلاح بخاري — غاز أغنى بالهيدروجين (٤ مول غاز لكل مول CH₄ برضه).</div>
+    <div class="eqrow"><span class="eqno">R3</span><span class="eq" dir="ltr">Fe₂O₃<sub>(s)</sub> + 3CO<sub>(g)</sub> → 2Fe<sub>(s)</sub> + 3CO₂<sub>(g)</sub></span><span class="dh">ΔH° = −24.8 kJ/mol</span></div>
+    <div class="eqrow"><span class="eqno">R4</span><span class="eq" dir="ltr">Fe₂O₃<sub>(s)</sub> + 3H₂<sub>(g)</sub> → 2Fe<sub>(s)</sub> + 3H₂O<sub>(g)</sub></span><span class="dh">ΔH° = +98.8 kJ/mol</span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">مثال محلول: ١٠٠٠ كجم هيماتيت ٩٥٪، ٤٠٠ Nm³ غاز، كفاءة ٩٠٪، إصلاح جاف، كربون DRI ٢٪</h3>
+    <div class="tablewrap"><table class="calc">
+      <thead><tr><th>#</th><th>الخطوة</th><th>الحساب</th><th>الناتج</th></tr></thead>
+      <tbody>
+        <tr><td class="cno">1</td><td>الحديد النظري في الخام</td><td class="cexpr">(1000×0.95/159.70) × 2 × 55.85</td><td class="cval"><b>664.46</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">2</td><td>الغاز المختزل المتاح</td><td class="cexpr">(400/22.414) × 4 × 0.90</td><td class="cval"><b>64.25</b> <small>كمول</small></td></tr>
+        <tr><td class="cno">3</td><td>الغاز اللازم للاختزال الكامل</td><td class="cexpr">3 × 5.949</td><td class="cval"><b>17.85</b> <small>كمول</small></td></tr>
+        <tr><td class="cno">4</td><td>نسبة التمعدن</td><td class="cexpr">min(1 , 64.25/17.85)</td><td class="cval"><b>100.0%</b></td></tr>
+        <tr><td class="cno">5</td><td>الحديد المختزل</td><td class="cexpr">664.46 × 1.00</td><td class="cval"><b>664.46</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">6</td><td>كتلة DRI</td><td class="cexpr">(664.46 + 50) / (1 − 0.02)</td><td class="cval"><b>729.05</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">7</td><td>الكربون في DRI</td><td class="cexpr">729.05 × 0.02</td><td class="cval"><b>14.58</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">8</td><td>استهلاك الغاز</td><td class="cexpr">400 / (729.05/1000)</td><td class="cval"><b>548.7</b> <small>Nm³/طن</small></td></tr>
+        <tr><td class="cno">9</td><td>الحد الأدنى النظري</td><td class="cexpr">(17.85/4) × 22.414 / 0.72905</td><td class="cval"><b>137.2</b> <small>Nm³/طن</small></td></tr>
+        <tr><td class="cno">10</td><td>حرارة الإصلاح</td><td class="cexpr">17.85 × 247.3</td><td class="cval"><b>4413</b> <small>MJ</small></td></tr>
+        <tr><td class="cno">11</td><td>حرارة الإصلاح لكل Nm³</td><td class="cexpr">4413 / 400</td><td class="cval"><b>11.03</b> <small>MJ/Nm³</small></td></tr>
+        <tr><td class="cno">12</td><td>CO₂ من الاختزال</td><td class="cexpr">1.00 × 3 × 5.949 × 44.01</td><td class="cval"><b>785.4</b> <small>كجم</small></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">الاستهلاك النظري ١٣٧ Nm³/طن، والاستهلاك الفعلي في المصنع ٥٤٩ Nm³/طن — الفرق طبيعي: المصانع الحقيقية بتستخدم غاز زيادة لتسخين الغاز المختزل وتعويض الفقد. الحرارة المتاحة للإصلاح هي أهم قيد: ١١ MJ لكل Nm³ غاز.</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٧. الفرن العادي (فرن البوتقة)</h2>
+  <div class="eqcard">
+    <div class="eqrow"><span class="eqno">R1</span><span class="eq" dir="ltr">C<sub>(s)</sub> + O₂<sub>(g)</sub> → CO₂<sub>(g)</sub></span><span class="dh">ΔH° = −393.5 kJ/mol</span></div>
+    <div class="eqnote">احتراق كوك الشحن تحت البوتقة.</div>
+    <div class="eqrow"><span class="eqno">R2</span><span class="eq" dir="ltr">Fe<sub>(s)</sub> + Q → Fe<sub>(l)</sub></span><span class="dh">q = 942.98 kJ/kg عند ١٥٠٠°م</span></div>
+    <div class="eqnote">طاقة محسوسة + حرارة انصهار كامنة 247 kJ/kg.</div>
+    <div class="eqrow"><span class="eqno">R3</span><span class="eq" dir="ltr">2Fe + O₂ → 2FeO</span><span class="dh">فقد ٢٪ من المصهور</span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">مثال محلول: ٥٠٠ كجم شحنة، ٤٨ كجم كوك، كفاءة ٣٥٪، معدل حرق ٦٠ كجم/ساعة، حرارة مستهدفة ١٥٠٠°م</h3>
+    <div class="tablewrap"><table class="calc">
+      <thead><tr><th>#</th><th>الخطوة</th><th>الحساب</th><th>الناتج</th></tr></thead>
+      <tbody>
+        <tr><td class="cno">1</td><td>تسخين صلب ٢٥ → ١٥٣٨°م</td><td class="cexpr">0.46 × (1538 − 25)</td><td class="cval"><b>696.0</b> <small>kJ/كجم</small></td></tr>
+        <tr><td class="cno">2</td><td>حرارة الانصهار الكامنة</td><td class="cexpr">247</td><td class="cval"><b>247.0</b> <small>kJ/كجم</small></td></tr>
+        <tr><td class="cno">3</td><td>الطاقة لكل كجم</td><td class="cexpr">696.0 + 247.0</td><td class="cval"><b>943.0</b> <small>kJ/كجم</small></td></tr>
+        <tr><td class="cno">4</td><td>الطاقة الكلية</td><td class="cexpr">500 × 943.0 / 1000</td><td class="cval"><b>471.5</b> <small>MJ</small></td></tr>
+        <tr><td class="cno">5</td><td>الطاقة المتاحة من الكوك</td><td class="cexpr">48 × 29.3 × 0.35</td><td class="cval"><b>492.2</b> <small>MJ</small></td></tr>
+        <tr><td class="cno">6</td><td>الكوك اللازم للانصهار</td><td class="cexpr">471.5 / (29.3 × 0.35)</td><td class="cval"><b>46.0</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">7</td><td>حرارة الصب</td><td class="cexpr">1538 + (492.2 − 471.5)×1000 / (500 × 0.82)</td><td class="cval"><b>1588.6</b> <small>°م</small></td></tr>
+        <tr><td class="cno">8</td><td>المصهور الخارج</td><td class="cexpr">500 × (1 − 0.02)</td><td class="cval"><b>490.0</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">9</td><td>زمن الصهر</td><td class="cexpr">48 / 60</td><td class="cval"><b>0.80</b> <small>ساعة</small></td></tr>
+        <tr><td class="cno">10</td><td>استهلاك الكوك</td><td class="cexpr">48 / (490/1000)</td><td class="cval"><b>98.0</b> <small>كجم/طن</small></td></tr>
+        <tr><td class="cno">11</td><td>خبث رماد الكوك</td><td class="cexpr">48 × 0.12</td><td class="cval"><b>5.76</b> <small>كجم</small></td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula">q = 0.46 × (1538 − 25) + 247 + 0.82 × max(0 , T_هدف − 1538)     [kJ/kg]
+Q_كوك = m_كوك × 29.3 × الكفاءة                                    [MJ]
+T = 1538 + (Q_كوك − Q_لازم) × 1000 / (m × 0.82)                    [°م]
+</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٨. ورشة الصلب — إزالة الكربون بالأكسجين</h2>
+  <div class="eqcard">
+    <div class="eqrow"><span class="eqno">R1</span><span class="eq" dir="ltr">C<sub>(s)</sub> + O₂<sub>(g)</sub> → CO₂<sub>(g)</sub></span><span class="dh">ΔH° = −393.5 kJ/mol</span></div>
+    <div class="eqrow"><span class="eqno">R2</span><span class="eq" dir="ltr">Fe + ½O₂ → FeO</span><span class="dh">أكسدة غير مرغوبة لو الأكسجين زاد</span></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">مثال محلول: ١٠٠٠ كجم حديد زهر ٤.٣٪ كربون → هدف ٠.٨٪</h3>
+    <div class="tablewrap"><table class="calc">
+      <thead><tr><th>#</th><th>الخطوة</th><th>الحساب</th><th>الناتج</th></tr></thead>
+      <tbody>
+        <tr><td class="cno">1</td><td>الكربون المزال</td><td class="cexpr">1000 × (4.3 − 0.8)/100</td><td class="cval"><b>35.00</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">2</td><td>الأكسجين اللازم</td><td class="cexpr">35 × 32/12</td><td class="cval"><b>93.26</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">3</td><td>حجم الأكسجين</td><td class="cexpr">93.26 / 1.429</td><td class="cval"><b>65.26</b> <small>م³</small></td></tr>
+        <tr><td class="cno">4</td><td>الصلب الناتج</td><td class="cexpr">1000 − 35</td><td class="cval"><b>965.00</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">5</td><td>CO₂ الناتج</td><td class="cexpr">35 × 44.01/12.01</td><td class="cval"><b>128.26</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">6</td><td>الطاقة المنطلقة</td><td class="cexpr">35 × 393.5/12.01</td><td class="cval"><b>1147.7</b> <small>MJ</small></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note">الصلب ٠.٨٪ كربون = صلب عالي الكربون (يستخدم في السكاكين والسوست). أقل من ٠.٢٥٪ منخفض الكربون ومطيلي، وأكتر من ٢٪ حديد زهر.</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>٩. العمال والورديات — الحسابات</h2>
+  <div class="card">
+    <div class="formula">الطاقم المطلوب:  مشغّل فرن 5 (2 فرن عالي + 2 مدركس + 1 فرن عادي) · فني صيانة 2 · أمين مخزن 1 · مشرف 1
+معامل الصيانة   = 1.00 (2 حاضر) | 0.93 (1) | 0.85 (0)
+معامل المخزن    = 1.00 | 0.90 (0)
+معامل الإشراف   = 1.00 | 0.90 (0)
+معامل الإجهاد   = 1.00 (≤10 ساعات) | 0.95 (>10) | 0.90 (>12)
+معامل الحوادث   = 0.96 ^ عدد الحوادث
+معامل الوحدة    = 1.00 (طاقم كامل) | 0.55 (ناقص) | 0 (واقف)
+الإنتاج         = إنتاج الشحنة × (ساعات الوردية ÷ زمن الدورة) × معامل الوحدة × معاملات التشغيل
+تكلفة العمال    = Σ (حاضر × أجر الساعة) × الساعات
+تكلفة الطن      = تكلفة العمال ÷ (الحديد بالطن)
+إنتاجية العامل  = (الحديد + DRI) ÷ (ساعات العمل)
+</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>زمن الدورة</th><th>الفرن العالي</th><th>مدركس</th><th>الفرن العادي</th></tr></thead>
+      <tbody><tr><td>ساعات لكل شحنة</td><td class="num">2</td><td class="num">4</td><td class="num">1</td></tr></tbody>
+    </table></div>
+    <h3>مثال محلول: وردية صباحي ٨ ساعات، كل الطواقم حاضرة</h3>
+    <div class="tablewrap"><table class="calc">
+      <thead><tr><th>#</th><th>الخطوة</th><th>الحساب</th><th>الناتج</th></tr></thead>
+      <tbody>
+        <tr><td class="cno">1</td><td>دفعات الفرن العالي</td><td class="cexpr">8 / 2</td><td class="cval"><b>4</b> <small>شحنة</small></td></tr>
+        <tr><td class="cno">2</td><td>حديد الفرن العالي</td><td class="cexpr">664.46 × 4</td><td class="cval"><b>2657.9</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">3</td><td>دفعات مدركس</td><td class="cexpr">8 / 4</td><td class="cval"><b>2</b> <small>شحنة</small></td></tr>
+        <tr><td class="cno">4</td><td>DRI</td><td class="cexpr">729.05 × 2</td><td class="cval"><b>1458.1</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">5</td><td>دفعات الفرن العادي</td><td class="cexpr">8 / 1</td><td class="cval"><b>8</b> <small>شحنة</small></td></tr>
+        <tr><td class="cno">6</td><td>حديد الفرن العادي</td><td class="cexpr">490 × 8</td><td class="cval"><b>3920</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">7</td><td>إجمالي الحديد</td><td class="cexpr">2657.9 + 3920</td><td class="cval"><b>6577.9</b> <small>كجم</small></td></tr>
+        <tr><td class="cno">8</td><td>تكلفة العمال</td><td class="cexpr">(6×60 + 2×80 + 1×45 + 1×100) × 8</td><td class="cval"><b>5320</b> <small>ج.م</small></td></tr>
+        <tr><td class="cno">9</td><td>تكلفة الطن</td><td class="cexpr">5320 / (6577.9/1000)</td><td class="cval"><b>808.8</b> <small>ج.م/طن</small></td></tr>
+        <tr><td class="cno">10</td><td>إنتاجية العامل</td><td class="cexpr">(6577.9 + 1458.1) / (10 × 8)</td><td class="cval"><b>100.4</b> <small>كجم/ساعة</small></td></tr>
+      </tbody>
+    </table></div>
+    <div class="warnbox">لو غاب فني الصيانة وطالت الوردية عن ١٠ ساعات، بتتسجل حادثة: الإنتاج بينزل ٤٪ والكشف بيسجلها. لو مشغّلين قلّوا عن ٥، آخر وحدة في الترتيب (الفرن العادي) بتقف تمامًا.</div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>١٠. كشف التشغيل</h2>
+  <div class="card">
+    <p style="margin-top:0">كل مرة بتضغط «شغّل وردية»، السطر بيتسجل في كشف التشغيل بالأرقام دي: الوقت، الوردية، الساعات، عدد الحاضرين، الخام ونوعه، الكوك، الجير، النفخ، حديد الفرن العالي، الخبث، CO₂، DRI، الغاز، حديد الفرن العادي، إجمالي الحديد، تكلفة العمال، تكلفة الطن، إنتاجية العامل، الحوادث، وأول ٣ تحذيرات.</p>
+    <ul class="steps">
+      <li>الكشف بيتحفظ في المتصفح (localStorage) — بيفضل موجود لو قفلت الصفحة وفتحتها تاني.</li>
+      <li>«تصدير CSV» بينزّل ملف بترميز UTF-8 مع BOM، بيفتح في Excel بعربي سليم.</li>
+      <li>«طباعة كشف الوردية» بتطلع ورقة A4 فيها قراءات آخر وردية — صالحة للتسليم كتقرير وردية.</li>
+      <li>لوحة الإدارة بتجمع: إجمالي الحديد و DRI و CO₂، تكلفة العمال، تكلفة الطن، إنتاجية العامل، والحوادث — وحالة كل وحدة (شغال / تحذير).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2>١١. حدود الموديل (مكتوبة صريح)</h2>
+  <div class="card">
+    <div class="warnbox"><b>إيه اللي الموديل مش بيعمله:</b> مفيش اتزان حراري كامل بحسابات الإنثالبي لكل تيار ولا فقد حرارة في غاز العادم؛ نسب الاختزال ومعاملات النفخ قواعد هندسية تقريبية مبنية على حدود التفاعل الكيميائي (الكربون المتاح، الأكسجين المتاح). مفيش تكوين FeO المرحلي ولا نسبة كربون متغيرة في حديد الزهر (٤.٣٪ ثابتة كنموذج). تكاليف العمال أجور مرجعية للنموذج، مش عقود. الأرقام تعليمية وهندسية للفهم، مش تصميم فرن حقيقي.</div>
+    <p class="muted small">اللي الموديل بيعمله بدقة: اتزان الكتلة لكل عنصر، حسابات المولات من الكتل المولية القياسية، حدود الخبث، CO₂ من كل مصدر، حرارة الانصهار والطاقة، وتوزيع الإنتاج على الوحدات حسب الطواقم والساعات.</p>
+  </div>
+</section>
+
+<section class="block">
+  <h2>١٢. إزاي تتأكد إن المصنع شغال</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>الشحنة الافتراضية (١٠٠٠ كجم هيماتيت ٩٥٪، كوك ٤٥٠، جير ٨٥، نفخ ١٠٠٪) → حديد ٦٦٤.٥ كجم، خبث ٩٦.٧ كجم، CO₂ ١٤٤٩ كجم، هواء ١٧١٢ م³.</li>
+      <li>اختار «مجنتيت» بنفس الشحنة → الحديد النظري بيزيد لـ ٦٨٧ كجم (نسبة الحديد ٧٢.٣٦٪).</li>
+      <li>نزّل الكوك لـ ١٠٠ كجم → يظهر «كربون الكوك أقل من النظري» والحديد المستخرج يقل (حوالي ٢٧٠ كجم).</li>
+      <li>نزّل الجير لـ ٦٠ كجم → «سيليكا حرة — خبث حمضي»، والخبث ينزل لـ ٦٩.٦ كجم (الخبث محدود بالجير) وتفضل ١٤ كجم سيليكا حرة.</li>
+      <li>نزّل النفخ لـ ٥٠٪ → «نفخ ضعيف» ونسبة الاختزال تنزل لـ ٦٢.٥٪ والحديد لـ ٤١٥.٣ كجم.</li>
+      <li>مدركس ٤٠٠ Nm³ → تمعدن ١٠٠٪، DRI ٧٢٩ كجم، ٥٤٩ Nm³/طن. نزّل الغاز لـ ٦٠ Nm³ → التمعدن ينزل لـ ٥٤٪ والـ DRI لـ ٤١٧ كجم.</li>
+      <li>الفرن العادي ٥٠٠ كجم و٤٨ كجم كوك → حرارة ١٥٨٩°م ومصهور ٤٩٠ كجم. نزّل الكوك لـ ٣٠ → الحرارة تنزل لـ ١٣٦٣°م ومفيش مصهور خالص (الشحنة لسه بتسخن).</li>
+      <li>ورشة الصلب ١٠٠٠ كجم و٠.٨٪ → ٣٥ كجم كربون مزال، ٩٣.٣ كجم O₂، ٩٦٥ كجم صلب.</li>
+      <li>العمال: غيّب فني الصيانة وشغّل وردية ١٢ ساعة → حادثة في الكشف وتكلفة أقل وإنتاج أقل.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <h2>١٣. المصادر</h2>
+  <div class="card">
+    <ul style="margin:0;padding-inline-start:20px">
+      <li><b>كيمياء الصف الثالث الثانوي — الباب الأول (الحديد وخاماته واستخلاصه)</b>: الخامات وألوانها، الفرن العالي، تحويل الحديد لصلب، الكشف عن أيونات الحديد.</li>
+      <li><b>الكتل الذرية والكتل المولية</b>: الجدول الدوري القياسي (IUPAC).</li>
+      <li><b>قيم ΔH°</b>: جداول الديناميكا الحرارية القياسية (NIST Chemistry WebBook / CRC Handbook).</li>
+      <li><b>حرارة الانصهار والقدرة الحرارية للحديد</b>: 247 kJ/kg و 0.46 / 0.82 kJ/(kg·K).</li>
+      <li><b>القيمة الحرارية للكوك</b>: 29.3 MJ/kg (LHV نموذجية لكوك الأفران).</li>
+      <li><b>مراجع تقنية لفرن مدركس</b>: نسبة الغاز المختزل ٤ مول لكل مول CH₄، وحرارة الإصلاح الجاف ٢٤٧ kJ/mol.</li>
+    </ul>
+    <div class="note">كل مشروع في المصنع ده من إعداد <b>Eng Amer Karim</b> — الكود والمعادلات والتوثيق. أي رقم في الصفحة محسوب بالمعادلات المكتوبة فوق، وأي افتراض (زي ٤.٣٪ كربون في حديد الزهر أو ٨٧٪ كربون في الكوك) مكتوب صريح.</div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+    <img src="amer.jpg" alt="Eng Amer Karim" width="180" style="width:180px;height:auto;border-radius:12px;border:1px solid var(--line);display:block">
+    <div style="flex:1;min-width:220px">
+      <h2 style="margin:0 0 6px;font-size:19px">Eng Amer Karim</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px">طالب هندسة — تالتة ثانوي ٢٠٢٧. المصنع ده من مشاريع <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <span>Eng Amer Karim</span>
+  <span class="sp"><a href="./">رجوع للمصنع</a></span>
+</div></footer>
+<script>
+(function(){
+  var on=true, ctx=null, b=document.getElementById('snd');
+  if(b) b.addEventListener('click',function(){ on=!on; b.style.opacity=on?1:.4; b.title=on?'الصوت: مفتوح':'الصوت: مقفول'; });
+  window.akBeep=function(freq,dur,type){ if(!on) return;
+    try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ctx.createOscillator(),g=ctx.createGain(); o.type=type||'sine'; o.frequency.value=freq||520;
+      g.gain.setValueAtTime(0.0001,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.06,ctx.currentTime+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+(dur||0.12));
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+(dur||0.12)+0.02);}catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
